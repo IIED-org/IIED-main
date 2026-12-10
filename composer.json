@@ -80,7 +80,7 @@
     "drupal/formdazzle": "^4",
     "drupal/geofield": "^1.64",
     "drupal/geolocation": "^3.2",
-    "drupal/gin": "^5.0",
+    "drupal/gin": "^5.0.16",
     "drupal/gin_lb": "^3.0@beta",
     "drupal/gin_login": "^2.0",
     "drupal/gin_toolbar": "^3.0",
