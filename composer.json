@@ -118,7 +118,7 @@
     "drupal/password_policy_extras": "^4.0",
     "drupal/pathauto": "^1.8",
     "drupal/pdfpreview": "^1.2",
-    "drupal/publishcontent": "^1.2",
+    "drupal/publishcontent": "^1.9",
     "drupal/purge": "^3.7",
     "drupal/purge_file": "^1.2",
     "drupal/rabbit_hole": "^1.0@beta",
