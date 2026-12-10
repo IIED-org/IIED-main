@@ -153,7 +153,7 @@
     "drupal/twig_tweak": "^3.2",
     "drupal/varnish_purge": "^2.3",
     "drupal/view_password": "^6.0",
-    "drupal/view_unpublished": "^1.0",
+    "drupal/view_unpublished": "^1.6",
     "drupal/views_autocomplete_filters": "^2.0",
     "drupal/views_bulk_edit": "^3.0",
     "drupal/views_bulk_operations": "^4.3",
