@@ -317,7 +317,9 @@ function iied_schema_fixes_add_organization_alternate_name(array &$head): void {
 function iied_schema_fixes_alter_event(array &$head, NodeInterface $node): void {
   $mode = 'OfflineEventAttendanceMode';
   if ($node->hasField('field_mode') && !$node->get('field_mode')->isEmpty()) {
-    $mode = $node->get('field_mode')->value;
+    // field_mode stores the full schema.org URL, e.g.
+    // https://schema.org/OnlineEventAttendanceMode.
+    $mode = str_replace('https://schema.org/', '', $node->get('field_mode')->value);
   }
 
   foreach ($head as $key => $item) {
@@ -342,10 +344,23 @@ function iied_schema_fixes_alter_event(array &$head, NodeInterface $node): void 
   $locations = [];
 
   if (in_array($mode, ['OnlineEventAttendanceMode', 'MixedEventAttendanceMode'], TRUE)) {
+    // Use the registration link where there is one, falling back to
+    // the event title and page URL.
+    $name = $node->label();
+    $url = $node->toUrl()->setAbsolute()->toString();
+    if ($node->hasField('field_registration_link') && !$node->get('field_registration_link')->isEmpty()) {
+      /** @var \Drupal\link\LinkItemInterface $link */
+      $link = $node->get('field_registration_link')->first();
+      $url = $link->getUrl()->setAbsolute()->toString();
+      if (!empty($link->title)) {
+        $name = $link->title;
+      }
+    }
+
     $locations[] = [
       '@type' => 'VirtualLocation',
-      'name' => $node->label(),
-      'url' => $node->toUrl()->setAbsolute()->toString(),
+      'name' => $name,
+      'url' => $url,
     ];
   }
 
@@ -371,7 +386,10 @@ function iied_schema_fixes_alter_event(array &$head, NodeInterface $node): void 
  * Builds a Place from field_event_location.
  *
  * If no postcode has been entered the venue is treated as not yet
- * confirmed, and the address is output as the text "Location tbc".
+ * confirmed: the Place name becomes "Location tbc", but any partial
+ * address details (e.g. city, country) are still output. Otherwise
+ * the Place name is the address's organisation, falling back to the
+ * event organiser's name when that is empty.
  */
 function iied_schema_fixes_get_event_place(NodeInterface $node): array {
   $place = ['@type' => 'Place'];
@@ -382,12 +400,22 @@ function iied_schema_fixes_get_event_place(NodeInterface $node): array {
     $address = $node->get('field_event_location')->first();
   }
 
-  if ($address && $address->getOrganization() !== '') {
+  if (!$address || $address->getPostalCode() === '') {
+    $place['name'] = 'Location tbc';
+  }
+  elseif ($address->getOrganization() !== '') {
     $place['name'] = $address->getOrganization();
   }
+  elseif ($node->hasField('field_event_organiser') && !$node->get('field_event_organiser')->isEmpty()) {
+    // No venue organisation entered, so fall back to the (first)
+    // event organiser's name.
+    $organiser = $node->get('field_event_organiser')->entity;
+    if ($organiser) {
+      $place['name'] = $organiser->label();
+    }
+  }
 
-  if (!$address || $address->getPostalCode() === '') {
-    $place['address'] = 'Location tbc';
+  if (!$address) {
     return $place;
   }
 
