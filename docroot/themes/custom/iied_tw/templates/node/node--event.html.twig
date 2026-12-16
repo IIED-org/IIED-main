@@ -78,6 +78,26 @@
   ]
 %}
 
+{% set collection_place = 'right' %}
+
+{% set collection_count = node.field_collections|length %}
+{% set collection_card %}
+	{% if content.field_collections[0] is not null %}
+		{% if collection_place == 'right' %}
+			{% set collection_layout = 'flex flex-col gap-6 max-w-md xl:max-w-none' %}
+		{% elseif collection_count > 1 %}
+			{% set collection_layout = 'grid gap-6 sm:grid-cols-2' %}
+		{% else %}
+			{% set collection_layout = 'max-w-md' %}
+		{% endif %}
+		<div class="{{ collection_layout }}">
+			{% for item in content.field_collections|filter((value, key) => key|first != '#') %}
+				<div>{{ item }}</div>
+			{% endfor %}
+		</div>
+	{% endif %}
+{% endset %}
+
 <article{{attributes.addClass(classes)}}>
 
 	{#-- grid --#}
@@ -162,18 +182,29 @@
 				</figure>
 			{% endif %}
 
-			{#-- collection, under the image and above the direct links --#}
-			{% if content.field_collections[0] is not null %}
-				<div class="pb-4 my-6 border-b border-stone-300 xl:pb-0">
-					{{ content.field_collections }}
+			{#-- collection card: under the image. With the image turned off it follows the
+			     standfirst. No rule under it – the card has its own border --#}
+			{% if collection_place == 'image' and collection_card|trim %}
+				<div class="pb-4 my-6">
+					{{ collection_card }}
 				</div>
 			{% endif %}
 		</div>
 
+		{#-- collection card: the right column. After the image in the page's order, so below
+		     1280px it falls under the image; from 1280px it sits beside the body, in view while
+		     scrolling --#}
+		{% if collection_place == 'right' and collection_card|trim %}
+			<aside class="pb-4 mt-6 mb-6 xl:mt-4 xl:mb-0 xl:pb-6 xl:col-start-10 xl:col-span-3 xl:row-start-3 xl:self-start" aria-label="{{ 'Collection'|t }}">
+				{{ collection_card }}
+			</aside>
+		{% endif %}
+
 
 		{# main content #}
+		{#-- collection card: the body narrows to six columns when the card is on the right --#}
 		<div
-			class="xl:col-span-7 2xl:col-span-6 xl:col-start-4 2xl:col-start-4">
+			class="{{ collection_place == 'right' ? 'xl:col-span-6' : 'xl:col-span-7' }} 2xl:col-span-6 xl:col-start-4 2xl:col-start-4">
 
 			{#-- body --#}
 			<div class="pb-6 prose border-b border-stone-300 md:prose-lg max-w-none">
