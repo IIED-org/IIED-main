@@ -16,7 +16,7 @@ settings:
       label: Collection
     -
       value: Event
-      label: Event
+      label: Conference
     -
       value: Series
       label: Series
