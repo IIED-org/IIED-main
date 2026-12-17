@@ -35,7 +35,7 @@
     "bower-asset/c3": "^0.7.20",
     "bower-asset/chartjs": "^2.9",
     "bower-asset/d3": "^5.16",
-    "composer/installers": "^1.9",
+    "composer/installers": "^2",
     "cweagans/composer-patches": "^1.7",
     "drupal/address": "^2.0",
     "drupal/admin_toolbar": "^3.1",
