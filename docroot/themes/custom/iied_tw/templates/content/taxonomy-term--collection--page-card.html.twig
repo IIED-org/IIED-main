@@ -1,0 +1,64 @@
+{#
+  Draft for event pages, branch 1 (1116-event-template), 16 December 2026 – the collection card
+  on a page that belongs to the collection. Step 2 of 'The collection card' in
+  event-pages/branch-1-to-do.md. Markup from pageCard() in
+  event-pages/designs/collection-options.html.
+  Before copying, check in the 'Card on page' display (step 1):
+  - Badge: its formatter links to nothing – the whole card is already a link, and a link
+    inside a link is invalid
+  - Short description: plain text, or a format with no links, for the same reason
+  - Collection type: shown as its label ('Default' formatter), not its key
+  Delete this note when copying.
+#}
+{#
+/**
+ * @file
+ * A collection as a card on a page that belongs to it – 'Part of series', the collection's
+ * name, its short description and its badge. The whole card is one link to the collection.
+ *
+ * Used by the 'Card on page' view mode (page_card), which an item's display points its
+ * Collections field at. Events first; rule 11 of the navigation work makes it the card for
+ * every type that can be in a collection.
+ *
+ * Adapted from the collection card in the site's lists: the label at the top, where the list
+ * card has the type in its footer; no footer; no minimum height.
+ *
+ * The label reads the type's label, not its stored value, so renaming a type needs no change
+ * here. With no type, it says 'Part of collection'.
+ *
+ * The layout follows the card's own width (@container): from 20rem the badge sits beside the
+ * description, its foot on the last line; narrower, it goes under it, to the right. With no
+ * badge, the description runs the full width.
+ *
+ * Available variables: url, name, content (the fields), attributes, term, view_mode.
+ *
+ * @see template_preprocess_taxonomy_term()
+ */
+#}
+{% set type = content.field_collection_type|render|striptags|trim|lower %}
+{% set badge = content.field_badge|render %}
+
+<div{{ attributes.addClass('@container', 'relative', 'z-0') }}>
+  <a href="{{ url }}" class="block hover:no-underline group">
+    <div class="relative flex transition bg-white border border-stone-300 rounded-xl group-hover:shadow-lg">
+      {#-- the stack behind the card: it holds more than one thing --#}
+      <span aria-hidden="true" class="absolute inset-0 left-0 right-0 m-auto w-[98%] -translate-y-1 bg-white ring-1 ring-stone-300 rounded-xl -z-10"></span>
+      <span aria-hidden="true" class="absolute inset-0 left-0 right-0 m-auto w-[96%] -translate-y-2 bg-white ring-1 ring-stone-300 rounded-xl -z-20"></span>
+
+      <div class="w-full p-4">
+        <p class="mb-2 text-base leading-tight tracking-wider uppercase text-stone-500">
+          {{ 'Part of @type'|t({ '@type': type ?: 'collection'|t }) }}
+        </p>
+        <p class="mb-3 text-xl text-stone-900 lg:text-2xl font-headline">{{ name.0 }}</p>
+        <div class="flex flex-col items-end gap-4 @xs:flex-row @xs:justify-between">
+          <div class="w-full prose text-stone-700">{{ content.field_short_description }}</div>
+          {% if badge %}
+            {#-- hidden from screen readers: inside the link its alt text would be read as part
+                 of the link's name --#}
+            <div class="w-16 not-prose shrink-0" aria-hidden="true">{{ badge }}</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </a>
+</div>
