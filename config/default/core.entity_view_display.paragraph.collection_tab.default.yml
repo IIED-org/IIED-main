@@ -28,7 +28,7 @@ content:
     region: content
   field_tab_blocks:
     type: block_field
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 2
