@@ -27,6 +27,7 @@ dependencies:
     - paragraphs
     - path
     - text
+    - text_with_summary
 id: node.hidden_handbrake.default
 targetEntityType: node
 bundle: hidden_handbrake

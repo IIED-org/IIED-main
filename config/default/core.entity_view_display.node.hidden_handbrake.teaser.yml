@@ -22,7 +22,7 @@ dependencies:
     - field.field.node.hidden_handbrake.field_type_of_problem
     - node.type.hidden_handbrake
   module:
-    - text
+    - text_with_summary
     - user
 id: node.hidden_handbrake.teaser
 targetEntityType: node

@@ -10,7 +10,7 @@ dependencies:
   module:
     - layout_paragraphs
     - path
-    - text
+    - text_with_summary
 id: node.hidden_page.default
 targetEntityType: node
 bundle: hidden_page

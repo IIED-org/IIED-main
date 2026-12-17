@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   module:
+    - smart_date
     - user
 _core:
   default_config_hash: t9qu6R6PnnbZNOft0SpIMxwCg6VCfaX3aW2W-NjeFyc
@@ -157,6 +158,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''

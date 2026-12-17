@@ -9,7 +9,7 @@ dependencies:
     - field.field.block_content.impact_story_cards.field_stories
   module:
     - link
-    - text
+    - text_with_summary
 id: block_content.impact_story_cards.default
 targetEntityType: block_content
 bundle: impact_story_cards
