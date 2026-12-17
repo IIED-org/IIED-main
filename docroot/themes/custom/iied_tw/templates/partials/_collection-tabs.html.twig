@@ -1,0 +1,174 @@
+{#
+/**
+ * @file
+ * Collection tabs: the term's layout as the first tab, field_overview as a
+ * tab if it has text, then each Collection tab paragraph the person can see.
+ *
+ * Goes to templates/partials/_collection-tabs.html.twig. Included by
+ * taxonomy-term--collection.html.twig, its first branch, with its context:
+ * term, content, collectionType.
+ *
+ * Addresses: each tab's label in the term's original language, through
+ * clean_class – 'Impact stories' is #impact-stories – so a translated page
+ * has the same addresses as the English. The first tab's comes from 'In this
+ * collection label', and is #inthiscollection when that's empty; the
+ * Overview text's is #overview. A label already taken gets its position
+ * added, #impact-stories-3. A hash that names no tab opens the first.
+ *
+ * Unpublished tabs: each tab paragraph is drawn through Twig Tweak's |view,
+ * which checks access, so a visitor gets nothing and the bar gets no button.
+ * Editors see it, marked '(unpublished)'.
+ *
+ * Spacing: 48 under the bar. The layout's panel takes it from
+ * .collection-panel-layout, in the theme's CSS, only when the first section
+ * brings no space of its own – so a section with a background meets the bar.
+ * The Overview text and the tab paragraphs put it on their own white content.
+ * The selected tab's underline is a 4px bar with rounded ends (after:), laid
+ * over the bar's grey line by the tablist's -mb-px; tabs don't shift when it
+ * moves.
+ *
+ * Focus moves to a tab on load only when the address names it. Clicking a tab
+ * adds the address to the history; back and forward follow it.
+ *
+ * FFF build, part 3 (#1139).
+ */
+#}
+
+{# The first tab: the layout. #}
+{% set first_label = term.field_tab_collection_label.value is not empty
+  ? term.field_tab_collection_label.value
+  : 'In this @type'|t({'@type': collectionType}) %}
+{% set first_source = term.getUntranslated().field_tab_collection_label.value %}
+{% set tabs = [{
+  'address': first_source is not empty ? first_source|clean_class : 'inthiscollection',
+  'label': first_label,
+  'kind': 'layout'
+}] %}
+
+{# The Overview text, as today's tabs have it. #}
+{% if term.field_overview.value is not empty %}
+  {% set tabs = tabs|merge([{
+    'address': 'overview' in tabs|column('address') ? 'overview-' ~ (tabs|length + 1) : 'overview',
+    'label': term.field_tab_overview_label.value is not empty ? term.field_tab_overview_label.value : 'Overview'|t,
+    'kind': 'overview'
+  }]) %}
+{% endif %}
+
+{# The tab paragraphs: only those that print for this person. #}
+{% for item in term.field_collection_tabs %}
+  {% set tab_paragraph = item.entity %}
+  {% if tab_paragraph %}
+    {% set panel = tab_paragraph|view|render %}
+    {% if panel|trim is not empty %}
+      {% set address = tab_paragraph.getUntranslated().field_tab_title.value|clean_class %}
+      {% if address is empty or address in tabs|column('address') %}
+        {% set address = (address is empty ? 'tab' : address) ~ '-' ~ (tabs|length + 1) %}
+      {% endif %}
+      {% set tabs = tabs|merge([{
+        'address': address,
+        'label': (tab_paragraph|translation).field_tab_title.value,
+        'kind': 'paragraph',
+        'panel': panel,
+        'unpublished': not tab_paragraph.isPublished()
+      }]) %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% set layout = content|without('field_overview', 'field_tags', 'field_theme', 'field_collection_tabs') %}
+
+{% if tabs|length > 1 %}
+  {% set addresses = tabs|column('address') %}
+  {% set uid = 'collection-' ~ term.id() %}
+  <div
+    class="tab-wrapper"
+    x-data="{
+      tabs: {{ addresses|json_encode }},
+      current: '{{ addresses|first }}',
+      show(address) {
+        this.current = this.tabs.includes(address) ? address : this.tabs[0];
+      },
+      fromHash() {
+        this.show(window.location.hash.substring(1));
+      },
+      choose(address) {
+        if (address === this.current) return;
+        this.current = address;
+        history.pushState(null, '', '#' + address);
+      },
+      step(event, by) {
+        const all = [...event.currentTarget.closest('[role=tablist]').querySelectorAll('[role=tab]')];
+        const next = by === 'first' ? 0
+          : by === 'last' ? all.length - 1
+          : (all.indexOf(event.currentTarget) + by + all.length) % all.length;
+        all[next].focus();
+      }
+    }"
+    x-init="
+      fromHash();
+      if (tabs.includes(window.location.hash.substring(1))) {
+        $nextTick(() => document.getElementById('{{ uid }}-tab-' + current).focus());
+      }
+      window.addEventListener('popstate', () => fromHash());
+      window.addEventListener('hashchange', () => fromHash());
+    "
+  >
+    <div class="border-b border-stone-300">
+      <div class="container">
+        <div class="flex -mb-px overflow-x-auto" role="tablist" aria-label="{{ term.label }}">
+          {% for item in tabs %}
+            <a
+              href="#{{ item.address }}"
+              id="{{ uid }}-tab-{{ item.address }}"
+              role="tab"
+              aria-controls="{{ uid }}-panel-{{ item.address }}"
+              aria-selected="{{ loop.first ? 'true' : 'false' }}"
+              :aria-selected="current === '{{ item.address }}' ? 'true' : 'false'"
+              class="relative block px-6 py-2 text-lg font-semibold shrink-0 whitespace-nowrap text-stone-700 hover:text-stone-900 aria-selected:text-stone-900 after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:rounded-full aria-selected:after:bg-iiedblue-500 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-stone-900"
+              @click.prevent="choose('{{ item.address }}')"
+              @keydown.space.prevent="choose('{{ item.address }}')"
+              @keydown.right.prevent="step($event, 1)"
+              @keydown.left.prevent="step($event, -1)"
+              @keydown.home.prevent="step($event, 'first')"
+              @keydown.end.prevent="step($event, 'last')"
+            >{{ item.label }}{% if item.unpublished %} <span class="text-sm font-normal text-stone-500">({{ 'unpublished'|t }})</span>{% endif %}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% for item in tabs %}
+      <div
+        id="{{ uid }}-panel-{{ item.address }}"
+        role="tabpanel"
+        aria-labelledby="{{ uid }}-tab-{{ item.address }}"
+        class="tab-panel{{ item.kind == 'layout' ? ' collection-panel-layout' }}"
+        x-show="current === '{{ item.address }}'"
+        x-transition:enter.duration.750ms
+        {{ not loop.first ? 'x-cloak' }}
+      >
+        {% if item.kind == 'layout' %}
+          <div class="content">
+            {{ layout }}
+          </div>
+        {% elseif item.kind == 'overview' %}
+          {# Today's Overview tab, 48 under the bar on the container: white
+             space above white text, never above a band. #}
+          <div class="container pt-12 content lg:grid lg:gap-x-6 lg:grid-cols-12">
+            <div class="mb-12 prose md:prose-lg lg:col-span-8 lg:col-start-5">
+              {{ term.field_overview.value|raw }}
+            </div>
+          </div>
+        {% else %}
+          {{ item.panel }}
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  {# Every tab paragraph unpublished, and no Overview text: the layout alone,
+     as a collection without tabs looks. #}
+  <div class="content">
+    {{ layout }}
+  </div>
+{% endif %}

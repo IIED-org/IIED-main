@@ -5,6 +5,9 @@
  * For Forest and Farm Facility impact stories (FFF)
  * /collection/forest-farm-facility-impact-stories
  * taxonomy-term--45284
+ *
+ * Overrides the header only, for the larger picture. The tabs are the
+ * parent's: its tab paragraphs branch (FFF build, part 3, #1139).
  */
 #}
 
@@ -31,95 +34,6 @@
             class="object-contain object-center max-h-60"
           >
         {% endif %}
-      </div>
-    </div>
-  </div>
-{% endblock %}
-
-
-
-
-
-{% block main %}
-  <div
-    class="tab-wrapper"
-    x-data="{
-      tab: 'inthiscollection',
-      tabs: ['inthiscollection', 'overview'],
-      setTabFromHash() {
-        const hash = window.location.hash ? window.location.hash.substring(1) : '';
-        this.tab = this.tabs.includes(hash) ? hash : 'inthiscollection';
-
-        this.$nextTick(() => {
-          if (this.$refs[this.tab]) {
-            this.$refs[this.tab].focus();
-          }
-        });
-      },
-      changeTab(tabName) {
-        if (!this.tabs.includes(tabName)) return;
-        this.tab = tabName;
-        window.location.hash = tabName;
-      }
-    }"
-    x-init="
-      setTabFromHash();
-      window.addEventListener('hashchange', () => setTabFromHash());
-    "
-  >
-    <nav class="border-b border-stone-300" aria-label="Collection tabs">
-      <div class="container flex flex-row" role="tablist">
-        <a
-          x-ref="inthiscollection"
-          role="tab"
-          :aria-selected="tab === 'inthiscollection' ? 'true' : 'false'"
-          aria-controls="panel-inthiscollection"
-          class="block px-6 py-2 text-lg font-semibold text-stone-700 focus:border-b-2 border-iiedblue-500 hover:text-stone-900 focus:outline-none"
-          :class="{ 'active border-b-2': tab === 'inthiscollection' }"
-          @click.prevent="changeTab('inthiscollection')"
-          href="#inthiscollection"
-        >
-          In this {{ collectionType }}
-        </a>
-
-        <a
-          x-ref="overview"
-          role="tab"
-          :aria-selected="tab === 'overview' ? 'true' : 'false'"
-          aria-controls="panel-overview"
-          class="block px-6 py-2 text-lg font-semibold text-stone-700 focus:border-b-2 border-iiedblue-500 hover:text-stone-900 focus:outline-none"
-          :class="{ 'active border-b-2': tab === 'overview' }"
-          @click.prevent="changeTab('overview')"
-          href="#overview"
-        >
-          Overview
-        </a>
-      </div>
-    </nav>
-
-    <div
-      id="panel-inthiscollection"
-      role="tabpanel"
-      class="tab-panel"
-      x-show="tab === 'inthiscollection'"
-      x-transition:enter.duration.750ms
-    >
-      <div class="content">
-        {{ content|without('field_overview', 'field_tags', 'field_theme') }}
-      </div>
-    </div>
-
-    <div
-      id="panel-overview"
-      role="tabpanel"
-      class="pt-6 tab-panel"
-      x-show="tab === 'overview'"
-      x-transition:enter.duration.750ms
-    >
-      <div class="container content lg:grid lg:gap-x-6 lg:grid-cols-12">
-        <div class="mb-12 prose md:prose-lg lg:col-span-8 lg:col-start-5">
-          {{ term.field_overview.value|raw }}
-        </div>
       </div>
     </div>
   </div>
