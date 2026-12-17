@@ -1,0 +1,36 @@
+uuid: fcabbbdc-baf5-4a9d-8360-86ae438adfb7
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_event_status
+field_name: field_event_status
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'https://schema.org/EventScheduled'
+      label: Scheduled
+    -
+      value: 'https://schema.org/EventCancelled'
+      label: Cancelled
+    -
+      value: 'https://schema.org/EventMovedOnline'
+      label: 'Moved online'
+    -
+      value: 'https://schema.org/EventPostponed'
+      label: Postponed
+    -
+      value: 'https://schema.org/EventRescheduled'
+      label: Rescheduled
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
