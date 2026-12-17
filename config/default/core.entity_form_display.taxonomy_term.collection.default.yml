@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.taxonomy_term.collection.field_about
     - field.field.taxonomy_term.collection.field_badge
+    - field.field.taxonomy_term.collection.field_collection_tabs
     - field.field.taxonomy_term.collection.field_collection_type
     - field.field.taxonomy_term.collection.field_containers
     - field.field.taxonomy_term.collection.field_downloads
@@ -23,9 +24,31 @@ dependencies:
     - image.style.thumbnail
     - taxonomy.vocabulary.collection
   module:
+    - field_group
+    - paragraphs
     - path
     - svg_image
     - text
+third_party_settings:
+  field_group:
+    group_tabs:
+      children:
+        - field_tab_collection_label
+        - field_tab_overview_label
+        - field_collection_tabs
+      label: Tabs
+      region: content
+      parent_name: ''
+      weight: 19
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
 id: taxonomy_term.collection.default
 targetEntityType: taxonomy_term
 bundle: collection
@@ -41,7 +64,7 @@ content:
     third_party_settings: {  }
   field_about:
     type: text_textarea
-    weight: 18
+    weight: 17
     region: content
     settings:
       rows: 5
@@ -54,6 +77,24 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_collection_tabs:
+    type: paragraphs
+    weight: 21
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
     third_party_settings: {  }
   field_collection_type:
     type: options_select
@@ -87,7 +128,7 @@ content:
     third_party_settings: {  }
   field_tab_collection_label:
     type: string_textfield
-    weight: 7
+    weight: 19
     region: content
     settings:
       size: 60
@@ -95,7 +136,7 @@ content:
     third_party_settings: {  }
   field_tab_overview_label:
     type: string_textfield
-    weight: 8
+    weight: 20
     region: content
     settings:
       size: 60

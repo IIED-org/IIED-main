@@ -451,7 +451,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: true
-          content: '<div class="font-bold" id="filters">No results found. <a href="/collection/forest-farm-facility-impact-stories#all-content">Reset filters to start over</a>.</div>'
+          content: '<div class="font-bold" id="filters">No stories for this choice yet.<a href="/collection/forest-farm-facility-impact-stories#stories">Reset filters to start over</a>.</div>'
           tokenize: false
       filters:
         field_collections_target_id:
@@ -552,9 +552,9 @@ display:
           entity_type: node
           entity_field: type
           plugin_id: bundle
-          operator: 'not in'
+          operator: in
           value:
-            external_resource: external_resource
+            series_page: series_page
           group: 1
           exposed: false
           expose:
@@ -656,7 +656,7 @@ display:
             remember_roles:
               authenticated: authenticated
             reduce: false
-          is_grouped: true
+          is_grouped: false
           group_info:
             label: Country
             description: ''
@@ -894,7 +894,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: "<div>\r\n<h3 class=\"mb-4\" id=\"all-content\">All content</h3>\r\n<p class=\"mb-4\">Explore @total resources</p>\r\n</div>"
+          content: "<div class=\"prose prose-lg\"  id=\"all-content\">\r\n<p class=\"mb-4\">Showing @total impact stories</p>\r\n</div>"
       display_extenders:
         metatag_display_extender:
           metatags: {  }

@@ -65,7 +65,6 @@ third_party_settings:
         - field_paragraphs
         - field_content
         - field_contact
-        - field_alternative_label
       label: Content
       region: content
       parent_name: group_tabs
@@ -83,6 +82,7 @@ third_party_settings:
         - field_date_updated
         - field_review_date
         - field_article_type
+        - field_alternative_label
         - field_theme_s_
         - field_collections
         - field_tags
@@ -131,7 +131,7 @@ content:
     third_party_settings: {  }
   field_alternative_label:
     type: string_textfield
-    weight: 42
+    weight: 32
     region: content
     settings:
       size: 60
@@ -145,7 +145,7 @@ content:
     third_party_settings: {  }
   field_collections:
     type: entity_reference_autocomplete
-    weight: 33
+    weight: 34
     region: content
     settings:
       match_operator: CONTAINS
@@ -236,7 +236,7 @@ content:
     third_party_settings: {  }
   field_project:
     type: entity_reference_autocomplete
-    weight: 35
+    weight: 36
     region: content
     settings:
       match_operator: CONTAINS
@@ -268,7 +268,7 @@ content:
     third_party_settings: {  }
   field_tags:
     type: entity_reference_autocomplete_tags
-    weight: 34
+    weight: 35
     region: content
     settings:
       match_operator: CONTAINS
@@ -278,7 +278,7 @@ content:
     third_party_settings: {  }
   field_theme_s_:
     type: entity_reference_autocomplete
-    weight: 32
+    weight: 33
     region: content
     settings:
       match_operator: CONTAINS
@@ -288,7 +288,7 @@ content:
     third_party_settings: {  }
   langcode:
     type: language_select
-    weight: 36
+    weight: 37
     region: content
     settings:
       include_locked: true
