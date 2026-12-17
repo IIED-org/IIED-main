@@ -8,7 +8,7 @@ dependencies:
     - image.style.thumbnail
     - media.type.audio
   module:
-    - image
+    - svg_image
 _core:
   default_config_hash: bluLijrv0ELGIq1uFR777kImy6ZH6VLl8mBCOwvuLg4
 id: media.audio.media_library

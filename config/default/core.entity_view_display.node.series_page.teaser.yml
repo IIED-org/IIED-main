@@ -20,7 +20,7 @@ dependencies:
     - field.field.node.series_page.page_label
     - node.type.series_page
   module:
-    - text
+    - text_with_summary
     - user
 id: node.series_page.teaser
 targetEntityType: node

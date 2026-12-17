@@ -7,7 +7,7 @@ dependencies:
     - filter.format.simple_html
     - node.type.publication
   module:
-    - text
+    - text_with_summary
 id: node.publication.body
 field_name: body
 entity_type: node

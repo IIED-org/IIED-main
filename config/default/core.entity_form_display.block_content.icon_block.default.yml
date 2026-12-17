@@ -9,7 +9,7 @@ dependencies:
     - image.style.thumbnail
   module:
     - svg_image
-    - text
+    - text_with_summary
 id: block_content.icon_block.default
 targetEntityType: block_content
 bundle: icon_block

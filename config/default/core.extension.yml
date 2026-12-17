@@ -175,6 +175,7 @@ module:
   term_merge: 0
   term_reference_change: 0
   text: 0
+  text_with_summary: 0
   tfa: 0
   token: 0
   token_or: 0

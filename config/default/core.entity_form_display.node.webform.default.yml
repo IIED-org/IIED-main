@@ -8,7 +8,7 @@ dependencies:
     - node.type.webform
   module:
     - path
-    - text
+    - text_with_summary
     - webform
 _core:
   default_config_hash: A3evv2pt6d-bKCPcgjXA5VGTemXWOxG3lSXvWiRWcck
