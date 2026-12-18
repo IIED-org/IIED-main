@@ -8,9 +8,10 @@
  * the label isn't printed here.
  *
  * In order: the text in a container in the prose classes; the view in a
- * container; then each block in a full-width band, as Support us sits in
- * FFF's layout today. The blocks are printed one by one, so the field's own
- * label never shows.
+ * container; then each block as it is, full width. A block brings its own band
+ * and container, as the site's 'Banner (custom)' blocks do – Support us
+ * among them. The blocks are printed one by one, so the field's own label
+ * never shows.
  *
  * Spacing goes underneath wherever it can. The one space on top, 48 under the
  * tab bar, is taken only when the tab opens with white content – text or the
@@ -46,11 +47,7 @@
     {% endif %}
 
     {% for block in content.field_tab_blocks|children %}
-      <div class="bg-iiedbg-10">
-        <div class="container">
-          {{ block }}
-        </div>
-      </div>
+      {{ block }}
     {% endfor %}
   </div>
 {% endblock paragraph %}

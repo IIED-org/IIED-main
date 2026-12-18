@@ -1,6 +1,43 @@
-{% extends '@iied_tw/views/views-two-col-display.html.twig' %}
 {#
 /**
- * FFF case studies – custom_collection, block_3. Two columns of the wide card
+ * FFF case studies – custom_collection, block_3. Goes to templates/views/.
+ * The two-column view template's markup, with its second column from 1280px
+ * (xl), not 1024px: between them the wide card turns horizontal, and in half
+ * the width its text column is squeezed to about 160px. One card per row
+ * there gives it the full width. The view's other displays keep
+ * views-view--custom-collection.html.twig. FFF build, part 4 (#1139).
  */
 #}
+{%
+  set classes = [
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title }}
+  {{ title_suffix }}
+  {% if header %}
+    <header>
+      {{ header }}
+    </header>
+  {% endif %}
+  {{ exposed }}
+  {{ attachment_before }}
+  <div class="grid grid-flow-row-dense gap-6 xl:gap-10 xl:grid-cols-2">
+  {% if rows -%}
+    {{ rows }}
+  {% elseif empty -%}
+    {{ empty }}
+  {% endif %}
+  </div>
+  {{ pager }}
+  {{ attachment_after }}
+  {{ more }}
+  {% if footer %}
+    <footer>
+      {{ footer }}
+    </footer>
+  {% endif %}
+  {{ feed_icons }}
+</div>
