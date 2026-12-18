@@ -453,7 +453,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: true
-          content: '<div class="font-bold" id="filters">No stories for this choice yet.<a href="/collection/forest-farm-facility-impact-stories#impact-stories">Reset filters to start over</a>.</div>'
+          content: '<div class="font-bold" id="filters">No stories for this choice yet. <a href="?#impact-stories">Reset filters to start over</a>.</div>'
           tokenize: false
       filters:
         field_collections_target_id:
