@@ -1,0 +1,63 @@
+uuid: a1223c14-7326-402c-a522-2cdba750d053
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_tab_blocks
+    - paragraphs.paragraphs_type.collection_tab
+  module:
+    - block_field
+id: paragraph.collection_tab.field_tab_blocks
+field_name: field_tab_blocks
+entity_type: paragraph
+bundle: collection_tab
+label: Blocks
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  selection: categories
+  selection_settings:
+    categories:
+      'Content block': 'Content block'
+      Block: '0'
+      'Chaos Tools': '0'
+      Comment: '0'
+      'Configurable Views Filter Block': '0'
+      'Contact message': '0'
+      Content: '0'
+      'Content block fields': '0'
+      'Content fields': '0'
+      core: '0'
+      'Custom menu link': '0'
+      Dashboard: '0'
+      Devel: '0'
+      File: '0'
+      Forms: '0'
+      Geolocation: '0'
+      Help: '0'
+      'IIED Utilities': '0'
+      'Inline blocks': '0'
+      'Lists (Views)': '0'
+      Media: '0'
+      Menus: '0'
+      Paragraph: '0'
+      'Paragraph fields': '0'
+      'Pdf image entity': '0'
+      'Read Only Mode': '0'
+      Redirect: '0'
+      'Search API Sorts': '0'
+      'Search task': '0'
+      'Shortcut link': '0'
+      System: '0'
+      'Taxonomy term': '0'
+      'Taxonomy term fields': '0'
+      'URL alias': '0'
+      User: '0'
+      Views: '0'
+      Webform: '0'
+      'Webform access': '0'
+      'Webform submission': '0'
+field_type: block_field

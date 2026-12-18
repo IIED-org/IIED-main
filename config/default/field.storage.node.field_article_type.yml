@@ -23,6 +23,9 @@ settings:
     -
       value: '3'
       label: Podcast
+    -
+      value: '4'
+      label: 'Case study'
   allowed_values_function: ''
 module: options
 locked: false

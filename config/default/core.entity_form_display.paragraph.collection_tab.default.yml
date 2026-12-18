@@ -1,0 +1,59 @@
+uuid: 401717eb-d9a9-4662-b50f-0abfaaaa926a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.collection_tab.field_stories_views
+    - field.field.paragraph.collection_tab.field_tab_blocks
+    - field.field.paragraph.collection_tab.field_tab_body
+    - field.field.paragraph.collection_tab.field_tab_title
+    - paragraphs.paragraphs_type.collection_tab
+  module:
+    - block_field
+    - text
+    - viewsreference
+id: paragraph.collection_tab.default
+targetEntityType: paragraph
+bundle: collection_tab
+mode: default
+content:
+  field_stories_views:
+    type: viewsreference_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_tab_blocks:
+    type: block_field_default
+    weight: 3
+    region: content
+    settings:
+      plugin_id: ''
+      settings: {  }
+      configuration_form: full
+    third_party_settings: {  }
+  field_tab_body:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_tab_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  created: true

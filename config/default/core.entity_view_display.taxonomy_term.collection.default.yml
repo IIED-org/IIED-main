@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.taxonomy_term.collection.field_about
     - field.field.taxonomy_term.collection.field_badge
+    - field.field.taxonomy_term.collection.field_collection_tabs
     - field.field.taxonomy_term.collection.field_collection_type
     - field.field.taxonomy_term.collection.field_containers
     - field.field.taxonomy_term.collection.field_downloads
@@ -96,7 +97,7 @@ content:
         height: null
       svg_render_as_image: true
     third_party_settings: {  }
-    weight: 16
+    weight: 15
     region: content
   field_overview:
     type: text_default
@@ -117,6 +118,7 @@ content:
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
     weight: 1
     region: content
@@ -125,16 +127,18 @@ content:
     label: above
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
-    weight: 15
+    weight: 14
     region: content
   field_tab_overview_label:
     type: string
     label: above
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   field_tags:
     type: entity_reference_label
@@ -177,10 +181,12 @@ content:
     label: above
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
     weight: 12
     region: content
 hidden:
+  field_collection_tabs: true
   langcode: true
   layout_builder__layout: true
   link_back_text: true

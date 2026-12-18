@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * A Collection tab paragraph: one tab's panel on a collection.
+ *
+ * Goes to templates/paragraph/paragraph--collection-tab.html.twig. Drawn by
+ * partials/_collection-tabs.html.twig, which prints the label in the bar, so
+ * the label isn't printed here.
+ *
+ * In order: the text in a container in the prose classes; the view in a
+ * container; then each block as it is, full width. A block brings its own band
+ * and container, as the site's 'Banner (custom)' blocks do – Support us
+ * among them. The blocks are printed one by one, so the field's own label
+ * never shows.
+ *
+ * Spacing goes underneath wherever it can. The one space on top, 48 under the
+ * tab bar, is taken only when the tab opens with white content – text or the
+ * view – so a tab that opens with a band meets the bar. The text's own first
+ * and last paragraph margins are trimmed, as the basic text paragraph does.
+ *
+ * FFF build, part 3 (#1139).
+ */
+#}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    paragraph.field_tab_body.value is not empty or paragraph.field_stories_views is not empty ? 'pt-12'
+  ]
+%}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {% if paragraph.field_tab_body.value is not empty %}
+      <div class="container {{ paragraph.field_stories_views is not empty ? 'mb-6' : 'mb-12' }}">
+        <div class="prose md:prose-lg [&_p:first-child]:mt-0 [&_p:last-child]:mb-0">
+          {{ content.field_tab_body }}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if paragraph.field_stories_views is not empty %}
+      <div class="container">
+        {{ content.field_stories_views }}
+      </div>
+    {% endif %}
+
+    {% for block in content.field_tab_blocks|children %}
+      {{ block }}
+    {% endfor %}
+  </div>
+{% endblock paragraph %}
