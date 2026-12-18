@@ -10,7 +10,7 @@ field_name: field_tagline
 entity_type: node
 bundle: article
 label: Tagline
-description: ''
+description: 'Appears on card only. Keep short.'
 required: false
 translatable: true
 default_value: {  }

@@ -453,7 +453,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: true
-          content: '<div class="font-bold" id="filters">No stories for this choice yet.<a href="/collection/forest-farm-facility-impact-stories#stories">Reset filters to start over</a>.</div>'
+          content: '<div class="font-bold" id="filters">No stories for this choice yet.<a href="/collection/forest-farm-facility-impact-stories#impact-stories">Reset filters to start over</a>.</div>'
           tokenize: false
       filters:
         field_collections_target_id:
@@ -896,7 +896,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: "<div class=\"prose prose-lg\"  id=\"all-content\">\r\n<p class=\"mb-4\">Showing @total impact stories</p>\r\n</div>"
+          content: "<div class=\"prose prose-lg\"  id=\"impact-stories\">\r\n<p class=\"mb-4\">Showing @total impact stories</p>\r\n</div>"
       display_extenders:
         metatag_display_extender:
           metatags: {  }
@@ -1348,6 +1348,7 @@ display:
           view_mode: card_lg
       defaults:
         empty: false
+        css_class: false
         use_ajax: false
         pager: false
         style: false
@@ -1355,6 +1356,7 @@ display:
         filters: false
         filter_groups: false
         header: false
+      css_class: pb-6
       use_ajax: false
       display_description: ''
       header: {  }

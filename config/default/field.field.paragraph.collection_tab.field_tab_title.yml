@@ -10,7 +10,7 @@ field_name: field_tab_title
 entity_type: paragraph
 bundle: collection_tab
 label: Label
-description: ''
+description: 'Tab label. URL is text in lower case with dashes, changing the label changes the address.'
 required: true
 translatable: false
 default_value: {  }
