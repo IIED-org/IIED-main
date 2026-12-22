@@ -13,11 +13,19 @@ dependencies:
     - field.field.node.event.field_daterange
     - field.field.node.event.field_dates
     - field.field.node.event.field_direct_link
+    - field.field.node.event.field_display_image
     - field.field.node.event.field_display_time
+    - field.field.node.event.field_event_dates
+    - field.field.node.event.field_event_essentials
+    - field.field.node.event.field_event_location
+    - field.field.node.event.field_event_organiser
+    - field.field.node.event.field_event_status
     - field.field.node.event.field_event_type
     - field.field.node.event.field_hero_media
     - field.field.node.event.field_image_caption
     - field.field.node.event.field_main_image
+    - field.field.node.event.field_mode
+    - field.field.node.event.field_notes
     - field.field.node.event.field_paragraphs
     - field.field.node.event.field_project
     - field.field.node.event.field_registration_link
@@ -31,13 +39,14 @@ dependencies:
     - field.field.node.event.field_where_and_how
     - node.type.event
   module:
+    - address
     - datetime
     - datetime_range
-    - ds
     - entity_reference_revisions
     - layout_builder
     - link
     - options
+    - smart_date
     - text
     - user
 third_party_settings:
@@ -54,31 +63,23 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 14
     region: content
   field_collections:
     type: entity_reference_entity_view
     label: hidden
     settings:
-      view_mode: icon
+      view_mode: page_card
       link: false
-    third_party_settings:
-      ds:
-        ds_limit: ''
-        ft:
-          id: default
-          settings:
-            lb: ''
-            lb-col: false
-            classes: {  }
-    weight: 13
+    third_party_settings: {  }
+    weight: 16
     region: content
   field_contact:
     type: text_default
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 18
     region: content
   field_date:
     type: datetime_default
@@ -87,7 +88,7 @@ content:
       timezone_override: ''
       format_type: medium
     third_party_settings: {  }
-    weight: 1
+    weight: 20
     region: content
   field_daterange:
     type: daterange_default
@@ -95,15 +96,9 @@ content:
     settings:
       timezone_override: ''
       format_type: date_only
-      separator: '-'
-    third_party_settings:
-      ds:
-        ft:
-          id: default
-          settings:
-            lb: ''
-            lb-col: false
-            classes: {  }
+      from_to: both
+      separator: –
+    third_party_settings: {  }
     weight: 2
     region: content
   field_dates:
@@ -111,8 +106,9 @@ content:
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
-    weight: 6
+    weight: 8
     region: content
   field_direct_link:
     type: link
@@ -124,28 +120,65 @@ content:
       rel: ''
       target: ''
     third_party_settings: {  }
-    weight: 8
+    weight: 10
     region: content
   field_display_time:
     type: basic_string
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 14
+    weight: 17
+    region: content
+  field_event_dates:
+    type: smartdate_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: medium
+      format: full_w_zone
+      force_chronological: false
+      add_classes: false
+      time_wrapper: true
+      localize: false
+      parts:
+        start: start
+        end: end
+        duration: '0'
+      duration:
+        separator: ' | '
+        unit: ''
+        decimals: 2
+        suffix: h
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_event_essentials:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_event_location:
+    type: address_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
     region: content
   field_event_type:
     type: list_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   field_image_caption:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 10
+    weight: 13
     region: content
   field_main_image:
     type: entity_reference_entity_view
@@ -154,7 +187,14 @@ content:
       view_mode: default
       link: true
     third_party_settings: {  }
-    weight: 9
+    weight: 11
+    region: content
+  field_notes:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
     region: content
   field_paragraphs:
     type: entity_reference_revisions_entity_view
@@ -163,7 +203,7 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 12
+    weight: 15
     region: content
   field_registration_link:
     type: link
@@ -175,14 +215,14 @@ content:
       rel: ''
       target: ''
     third_party_settings: {  }
-    weight: 7
+    weight: 9
     region: content
   field_standfirst:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 7
     region: content
   field_tags:
     type: entity_reference_label
@@ -190,7 +230,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 16
+    weight: 19
     region: content
   field_theme_s_:
     type: entity_reference_label
@@ -210,7 +250,11 @@ content:
 hidden:
   field_alternative_label: true
   field_alternative_title: true
+  field_display_image: true
+  field_event_organiser: true
+  field_event_status: true
   field_hero_media: true
+  field_mode: true
   field_project: true
   field_second_image: true
   field_second_image_caption: true

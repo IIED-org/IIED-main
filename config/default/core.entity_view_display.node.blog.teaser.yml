@@ -23,7 +23,7 @@ dependencies:
     - field.field.node.blog.field_theme_s_
     - node.type.blog
   module:
-    - text
+    - text_with_summary
     - user
 id: node.blog.teaser
 targetEntityType: node

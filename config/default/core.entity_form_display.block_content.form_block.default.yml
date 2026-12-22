@@ -7,7 +7,7 @@ dependencies:
     - field.field.block_content.form_block.body
     - field.field.block_content.form_block.form_type
   module:
-    - text
+    - text_with_summary
 id: block_content.form_block.default
 targetEntityType: block_content
 bundle: form_block

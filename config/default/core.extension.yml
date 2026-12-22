@@ -163,6 +163,7 @@ module:
   session_limit: 0
   shortcut: 0
   shs: 0
+  smart_date: 0
   sophron: 0
   svg_image: 0
   svg_image_responsive: 0
@@ -174,6 +175,7 @@ module:
   term_merge: 0
   term_reference_change: 0
   text: 0
+  text_with_summary: 0
   tfa: 0
   token: 0
   token_or: 0

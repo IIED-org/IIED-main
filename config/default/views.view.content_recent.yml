@@ -38,8 +38,10 @@ dependencies:
     - history
     - node
     - options
+    - smart_date
     - taxonomy
     - text
+    - text_with_summary
     - user
 _core:
   default_config_hash: MxwbHUmXqKQgTGCTWcMxsfUH9NZJ8ZVqZp6801AOa40
@@ -7315,6 +7317,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''

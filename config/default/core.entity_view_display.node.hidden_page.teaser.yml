@@ -9,7 +9,7 @@ dependencies:
     - field.field.node.hidden_page.field_hidden_page_type
     - node.type.hidden_page
   module:
-    - text
+    - text_with_summary
     - user
 id: node.hidden_page.teaser
 targetEntityType: node

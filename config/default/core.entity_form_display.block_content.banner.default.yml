@@ -15,7 +15,7 @@ dependencies:
   module:
     - link
     - svg_image
-    - text
+    - text_with_summary
 id: block_content.banner.default
 targetEntityType: block_content
 bundle: banner

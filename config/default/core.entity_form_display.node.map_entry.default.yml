@@ -11,7 +11,7 @@ dependencies:
   module:
     - geolocation_leaflet
     - path
-    - text
+    - text_with_summary
 id: node.map_entry.default
 targetEntityType: node
 bundle: map_entry

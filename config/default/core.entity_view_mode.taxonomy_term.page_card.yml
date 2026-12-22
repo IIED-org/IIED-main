@@ -1,0 +1,11 @@
+uuid: 5ff14e3b-3839-4278-89cc-32e04a97222e
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.page_card
+label: 'Card on page'
+description: null
+targetEntityType: taxonomy_term
+cache: true

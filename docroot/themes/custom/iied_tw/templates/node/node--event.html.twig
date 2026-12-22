@@ -78,131 +78,157 @@
   ]
 %}
 
-<article{{ attributes.addClass(classes) }}>
- 
-      {#-- grid --#}
-      <div
-        class="container mx-auto lg:px-8 xl:grid xl:gap-x-6 md:max-w-3xl xl:max-w-screen-xl 2xl:max-w-screen-2xl xl:grid-cols-12 2xl:grid-cols-12"
-      >
-        {#-- main --#}
-        <div class="pt-6 xl:col-span-9 xl:col-start-4 lg:col-span-12">
-          <nav aria-label="themes">
-            <div class="mb-4 sm:justify-between sm:flex">
-              <div class="mb-2 sm:order-2">{{ drupal_block('language_block:language_interface', wrapper=false) }}</div>
-              <div class="mb-2">{{ content.field_theme_s_}}</div>
-            </div>
-          </nav>
-          <h1 class="mb-6">{{ node.label }}</h1>
-        </div>
-          {#-- event details --#} 
-        <div class="top-0 order-first row-span-3 pb-4 prose xl:pt-6 h-max xl:sticky xl:col-span-3 max-w-none"> 
-          <div class="relative inline-block mb-2">
-            <span
-              class="absolute block -skew-y-3 -inset-1 bg-iiedblue-500"
-              aria-hidden="true"
-            ></span>
-          {% set eventtype %}
-          {{ content.field_event_type.0 }}
-          {% endset %}
-          <span class="relative font-bold">{{ eventtype|striptags }}</span>
-          </div>
+{% set collection_place = 'right' %}
 
-          {#-- standfirst --#}
-          <div
-            class="mb-4 prose border-b-2 md:prose-lg border-iiedblue-500 max-w-none"
-          >
-            {{ content.field_standfirst }}
-          </div>
-          
-          <div class="pb-4 mb-4 prose border-b-2 border-iiedblue-500 max-w-none">
-            {{ content.field_daterange }} {{ content.field_display_time }}
-            {{ content.field_where_and_how }}
+{% set collection_count = node.field_collections|length %}
+{% set collection_card %}
+	{% if content.field_collections[0] is not null %}
+		{% if collection_place == 'right' %}
+			{% set collection_layout = 'flex flex-col gap-6 max-w-md xl:max-w-none' %}
+		{% elseif collection_count > 1 %}
+			{% set collection_layout = 'grid gap-6 sm:grid-cols-2' %}
+		{% else %}
+			{% set collection_layout = 'max-w-md' %}
+		{% endif %}
+		<div class="{{ collection_layout }}">
+			{% for item in content.field_collections|filter((value, key) => key|first != '#') %}
+				<div>{{ item }}</div>
+			{% endfor %}
+		</div>
+	{% endif %}
+{% endset %}
 
-          {#-- register link (TODO refactor using partial, additional classes needed when within prose) --#}
-          {% if node.field_registration_link.title %}
-            <div class="flex flex-col items-center justify-center">
-              <button
-                class="h-12 max-w-xs px-6 py-2 m-2 mb-1 text-lg transition-colors duration-150 rounded-full shadow-sm bg-iiedorange-500 hover:bg-iiedorange-600 focus:shadow-outline"
-              >
-                <a
-                  class="font-semibold text-stone-800 no-underline border-b-0 hover:border-b-0 hover:no-underline hover:text-stone-900"
-                  href="{{ node.field_registration_link.0.url }}"
-                  title="{{ node.field_registration_link.title }}"
-                  >{{ node.field_registration_link.title }}</a
-                >
-              </button>
-            </div>
-          {% endif %}
+<article{{attributes.addClass(classes)}}>
 
-          </div>
+	{#-- grid --#}
+	<div
+		class="container mx-auto lg:px-8 xl:grid xl:gap-x-12 md:max-w-3xl xl:max-w-screen-xl 2xl:max-w-screen-2xl xl:grid-cols-12 2xl:grid-cols-12">
+		{#-- main --#}
+		<div class="pt-6 xl:col-span-9 xl:col-start-4 lg:col-span-12">
+			<nav aria-label="{{ 'Themes'|t }}">
+				<div class="mb-4 sm:justify-between sm:flex">
+					<div class="mb-2 sm:order-2">{{ drupal_block('language_block:language_interface', wrapper = false) }}</div>
+					<div class="mb-2">{{ content.field_theme_s_ }}</div>
+				</div>
+			</nav>
+			<h1 class="mb-6">{{ node.label }}</h1>
+			{#-- standfirst --#}
+			<div class="mb-4 prose prose-lg lg:prose-xl max-w-[80ch]">
+				{{ content.field_standfirst }}
+			</div>
+		</div>
+		{#-- event details --#}
+		<div class="top-0 order-first row-span-3 pb-6 prose xl:pt-6 h-max xl:sticky xl:col-span-3 max-w-none">
+			{#-- label chip --#}
+			{% set eventtype = content.field_event_type.0|render|striptags|trim %}
+			{% if eventtype %}
+				<div class="mb-6 not-prose">
+					{% include '@iied_tw/partials/_label_chip.html.twig' with { label: eventtype, colour: 'text-iiedblue-500' } only %}
+				</div>
+			{% endif %}
 
-          {# attribution #} {#-- collection --#}
-          {% if content.field_direct_link %}
-          <div class="pb-4 mb-4 border-b border-stone-300">
-            {{ content.field_direct_link }}
-          </div>
-          {% endif %}
-          {% if content.field_collections[0] is not empty %}
-          <div class="pb-4 mb-4 border-b border-stone-300 xl:pb-0 xl:mb-0 xl:border-none xx">
-           {{ content.field_collections }}
-          </div>
-          {% endif %}
-          
-          {#-- date and share --#}
-          <div
-            class="flex flex-col flex-wrap justify-between gap-6 sm:flex-row"
-          >
-            {{ content.field_dates }}
-            <div class="flex items-center">
-              {% include '@iied_tw/partials/_share_links.html.twig' %}
-            </div>
-          </div>
-          {# / attribution #}
-        </div>
+			{# we remove tagline because it's mostly a repeat of the standfirst and we don't want to repeat it in the sidebar. #}
+			{# 
+			<div class="mb-4 prose border-b-2 md:prose-lg border-iiedblue-500 max-w-none">
+				<p>{{ content.field_tagline }}</p>
+			</div> #}
+
+			{#--  dates and register block --#}
+			<div class="flex flex-col items-start gap-2 pb-6 mb-4 border-b border-stone-300 not-prose">
+				<div class="flex flex-col gap-2 font-semibold">
+					{% if node.field_event_dates is not empty %}
+						{% set tz = node.field_event_dates.timezone ?: null %}
+						{% set all_day = node.field_event_dates.value|date('H:i', tz) == '00:00' and node.field_event_dates.end_value|date('H:i', tz) == '23:59' %}
+						<div>{{ content.field_event_dates.0 }}{% if not all_day %} UTC{{ node.field_event_dates.value|date('P', tz) }}{% endif %}</div>
+					{% else %}
+						{{ content.field_daterange }}
+						{{ content.field_display_time }}
+					{% endif %}
+				</div>
+				{{ content.field_where_and_how }}
+				
+				{#-- register button while the event is upcoming; an event with no Smart Date always shows it. --#}
+				{% if node.field_event_dates is empty or node.field_event_dates.end_value|date('U') > 'now'|date('U') %}
+					{% if node.field_registration_link.title %}
+						<div class="mt-6"{% if node.field_event_dates.end_value %} x-data="{ ended: Date.now() / 1000 > {{ node.field_event_dates.end_value }} }" x-show="!ended"{% endif %}>
+							{% include '@iied_tw/partials/_button.html.twig' with { url: node.field_registration_link.0.url, button_title: node.field_registration_link.title } only %}
+						</div>
+					{% endif %}
+				{% endif %}
+				{{ content.field_event_essentials }}
+			</div>
+
+			{#-- share and last updated --#}
+			<div class="flex flex-col flex-wrap justify-between gap-6 sm:flex-row">
+				{{ content.field_dates }}
+				<div class="flex items-center">
+					{% include '@iied_tw/partials/_share_links.html.twig' %}
+				</div>
+			</div>
+
+		</div>
+
+		{#-- image --#}
+		<div
+			class="xl:col-span-9 xl:col-start-4 lg:col-span-12">
+			{#-- image only when display image is on. Events saved
+			     before the field existed have no value, so they keep their image --#}
+			{% if content.field_main_image and (node.field_display_image is empty or node.field_display_image.value) %}
+				<figure class="-mx-4 overflow-hidden xl:mb-2 sm:mx-0 sm:[&_img]:rounded-sm [&_img]:w-full pb-4">
+					{{ content.field_main_image[0] }}
+					<figcaption class="px-4 mt-1 text-base leading-tight text-stone-500 sm:p-0">
+						{{ content.field_image_caption }}
+					</figcaption>
+				</figure>
+			{% endif %}
+
+			{#-- collection card: under the image. With the image turned off it follows the
+			     standfirst. No rule under it – the card has its own border --#}
+			{% if collection_place == 'image' and collection_card|trim %}
+				<div class="pb-4 my-6">
+					{{ collection_card }}
+				</div>
+			{% endif %}
+		</div>
+
+		{#-- collection card: the right column. After the image in the page's order, so below
+		     1280px it falls under the image; from 1280px it sits beside the body, in view while
+		     scrolling --#}
+		{% if collection_place == 'right' and collection_card|trim %}
+			<aside class="pb-4 mt-6 mb-6 xl:mt-4 xl:mb-0 xl:pb-6 xl:col-start-10 xl:col-span-3 xl:row-start-3 xl:self-start" aria-label="{{ 'Collection'|t }}">
+				{{ collection_card }}
+			</aside>
+		{% endif %}
 
 
-        {# Event hero image #}
-        <div
-          class="xl:col-span-9 xl:col-start-4 lg:col-span-12"
-        >
-          {#-- image if field_display_image --#} 
-          {% if content.field_main_image %}
-          <figure class="-mx-4 overflow-hidden xl:mb-2 sm:mx-0">
-            {{ content.field_main_image[0] }}
-            <figcaption
-              class="px-4 mt-1 text-base leading-tight text-stone-500 sm:p-0"
-            >
-              {{ content.field_image_caption }}
-            </figcaption>
-          </figure>
-          {% endif %}
-        </div>
+		{# main content #}
+		{#-- collection card: the body narrows to six columns when the card is on the right --#}
+		<div
+			class="{{ collection_place == 'right' ? 'xl:col-span-6' : 'xl:col-span-7' }} 2xl:col-span-6 xl:col-start-4 2xl:col-start-4">
 
-        {# main content #}
-        <div
-          class="xl:col-span-7 2xl:col-span-6 xl:col-start-4 2xl:col-start-4"
-        >
-          {#-- body --#}
-          <div class="pb-6 prose border-b border-stone-300 md:prose-lg max-w-none">
-            <div {{ content_attributes.addClass('node-content') }}> 
-            {{ content.body }} 
-            {{ content.field_paragraphs }}
-            </div>
-            {{ content.field_contact }}
-          </div>
-          {#-- tags --#} {{ content.field_tags }}
+			{#-- body --#}
+			<div class="pb-6 prose border-b border-stone-300 md:prose-lg max-w-none">
+				{#--  direct links first, under the image --#}
+				{{ content.field_direct_link }}
+				<div {{ content_attributes.addClass('node-content') }}>
+					{{ content.body }}
+					{{ content.field_paragraphs }}
+				</div>
+				{{ content.field_contact }}
+			</div>
+			
+			{#-- tags --#}
+			{{ content.field_tags }}
 
-          <div class="flex items-center py-4">
-            {% include '@iied_tw/partials/_share_links.html.twig' %} 
-            {% include '@iied_tw/partials/_copy_print_links.html.twig' %}
-          </div>
-        </div>
+			<div class="flex items-center py-6">
+				{% include '@iied_tw/partials/_share_links.html.twig' %}
+				{% include '@iied_tw/partials/_copy_print_links.html.twig' %}
+			</div>
+		</div>
 
-        {#-- end grid --#}
-      </div>
+		{#-- end grid --#}
+	</div>
 
 </article>
 {% include '@iied_tw/partials/_related_project.html.twig' %}
 {% include '@iied_tw/partials/_related_nodes_insight.html.twig' %}
-
-

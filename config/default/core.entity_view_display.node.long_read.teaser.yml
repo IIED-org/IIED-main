@@ -16,7 +16,7 @@ dependencies:
     - field.field.node.long_read.field_theme_s_
     - node.type.long_read
   module:
-    - text
+    - text_with_summary
     - user
 id: node.long_read.teaser
 targetEntityType: node
