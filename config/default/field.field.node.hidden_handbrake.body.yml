@@ -7,7 +7,7 @@ dependencies:
     - filter.format.simple_html
     - node.type.hidden_handbrake
   module:
-    - text
+    - text_with_summary
 id: node.hidden_handbrake.body
 field_name: body
 entity_type: node

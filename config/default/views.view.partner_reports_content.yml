@@ -224,7 +224,6 @@ dependencies:
     - 'taxonomy_term:organisation:6b20e1b1-02a9-4198-a871-ef0403953f62'
     - 'taxonomy_term:organisation:6c6b4d80-9e17-4e2c-965a-035efcdd85db'
     - 'taxonomy_term:organisation:6cacc3a6-fd9a-4328-ae1f-20fbed4b99a9'
-    - 'taxonomy_term:organisation:6e49034f-a4ad-41a7-925f-7e025a1fd636'
     - 'taxonomy_term:organisation:6e57d641-1d8e-4e49-b814-19ef712e5817'
     - 'taxonomy_term:organisation:6ec7251f-49e0-43ad-8b93-c01d49471a5e'
     - 'taxonomy_term:organisation:6ec82f2c-e36c-407f-9a2f-8ee66da6bbf2'
@@ -573,6 +572,7 @@ dependencies:
     - datetime
     - node
     - options
+    - smart_date
     - taxonomy
     - text
     - user
@@ -1572,6 +1572,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''
@@ -2658,6 +2660,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''
@@ -3329,6 +3333,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''

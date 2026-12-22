@@ -86,6 +86,7 @@ content:
     weight: 0
     region: content
 hidden:
+  created: true
   field_email_updates: true
   field_first_name: true
   field_last_password_reset: true

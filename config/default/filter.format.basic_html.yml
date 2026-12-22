@@ -41,7 +41,7 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<br> <p class="mb-6"> <h2 class="mt-0"> <h3 class="mt-0"> <h4> <h5> <h6> <strong> <em> <sub> <sup> <blockquote> <a href> <ul> <ol start> <li> <hr>'
+      allowed_html: '<a href> <blockquote> <br> <em> <h2 class="mt-0"> <h3 class="mt-0"> <h4> <h5> <h6> <hr> <li> <ol start> <p class="mb-6"> <strong> <sub> <sup> <ul>'
       filter_html_help: false
       filter_html_nofollow: false
   filter_html_image_secure:

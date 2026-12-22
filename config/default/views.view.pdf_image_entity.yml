@@ -4,6 +4,7 @@ status: true
 dependencies:
   module:
     - media_pdf_thumbnail
+    - smart_date
     - user
 _core:
   default_config_hash: AAOmaq4CoczaM37deFHcCKkx6D5MK7j41-dR8OzJUxk
@@ -1232,6 +1233,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''
