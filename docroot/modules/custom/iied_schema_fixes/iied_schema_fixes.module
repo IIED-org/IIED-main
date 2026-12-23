@@ -310,12 +310,14 @@ function iied_schema_fixes_add_organization_alternate_name(array &$head): void {
  * - OnlineEventAttendanceMode: VirtualLocation only.
  * - OfflineEventAttendanceMode: Place only.
  * - MixedEventAttendanceMode: VirtualLocation and Place.
+ * - No mode set (e.g. older events): the UI-built location from the
+ *   Metatag defaults is left in place.
  *
  * Also expands eventAttendanceMode/eventStatus to full schema.org
  * URLs, since the tokens only output the bare enumeration value.
  */
 function iied_schema_fixes_alter_event(array &$head, NodeInterface $node): void {
-  $mode = 'OfflineEventAttendanceMode';
+  $mode = NULL;
   if ($node->hasField('field_mode') && !$node->get('field_mode')->isEmpty()) {
     // field_mode stores the full schema.org URL, e.g.
     // https://schema.org/OnlineEventAttendanceMode.
@@ -327,7 +329,7 @@ function iied_schema_fixes_alter_event(array &$head, NodeInterface $node): void 
     if (($attrs['group'] ?? NULL) !== 'schema_event') {
       continue;
     }
-    if (($attrs['name'] ?? NULL) === 'location') {
+    if (($attrs['name'] ?? NULL) === 'location' && $mode !== NULL) {
       unset($head[$key]);
       continue;
     }
@@ -366,6 +368,10 @@ function iied_schema_fixes_alter_event(array &$head, NodeInterface $node): void 
 
   if (in_array($mode, ['OfflineEventAttendanceMode', 'MixedEventAttendanceMode'], TRUE)) {
     $locations[] = iied_schema_fixes_get_event_place($node);
+  }
+
+  if (!$locations) {
+    return;
   }
 
   $head[] = [
