@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d1917e048e6621ee5f25e8223f7961a5",
+    "content-hash": "c6be8f62f73abc2e3c05eae9fa16b52f",
     "packages": [
         {
             "name": "apvarun/toastify-js",
