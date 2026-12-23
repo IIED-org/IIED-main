@@ -1,0 +1,19 @@
+uuid: 7d001d19-a981-475b-b149-3c4cdef30cd8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_tab_title
+    - paragraphs.paragraphs_type.collection_tab
+id: paragraph.collection_tab.field_tab_title
+field_name: field_tab_title
+entity_type: paragraph
+bundle: collection_tab
+label: Label
+description: 'Tab label. URL is text in lower case with dashes, changing the label changes the address.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

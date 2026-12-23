@@ -35,6 +35,9 @@
         {% endif %}
 
       <div>
+        {% if content.field_above_title|field_value is not empty %}
+          <p class="mb-2 text-sm text-stone-600">{{ content.field_above_title|field_value }}</p>
+        {% endif %}
         {{ title_prefix }}
         {% if label %}
           <h2{{ title_attributes.addClass('mb-6', 'max-w-screen-md', 'md:text-4xl') }}>{{ label }}</h2>

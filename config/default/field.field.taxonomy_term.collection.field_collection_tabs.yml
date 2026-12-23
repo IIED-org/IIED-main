@@ -1,0 +1,181 @@
+uuid: f7547074-1675-4d3c-927b-8edf8cc45e12
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_collection_tabs
+    - paragraphs.paragraphs_type.collection_tab
+    - taxonomy.vocabulary.collection
+  module:
+    - entity_reference_revisions
+id: taxonomy_term.collection.field_collection_tabs
+field_name: field_collection_tabs
+entity_type: taxonomy_term
+bundle: collection
+label: Tabs
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      collection_tab: collection_tab
+    negate: 0
+    target_bundles_drag_drop:
+      about_the_author:
+        weight: 52
+        enabled: false
+      accordion_box:
+        weight: 53
+        enabled: false
+      accordion_section:
+        weight: 54
+        enabled: false
+      advanced_chart:
+        weight: 55
+        enabled: false
+      basic_text:
+        weight: 56
+        enabled: false
+      box:
+        weight: 57
+        enabled: false
+      boxed_quote:
+        weight: 58
+        enabled: false
+      collection_tab:
+        weight: 59
+        enabled: true
+      file_upload:
+        weight: 60
+        enabled: false
+      form:
+        weight: 61
+        enabled: false
+      gallery:
+        weight: 62
+        enabled: false
+      highchart:
+        weight: 63
+        enabled: false
+      image:
+        weight: 64
+        enabled: false
+      image_small:
+        weight: 65
+        enabled: false
+      image_wide:
+        weight: 66
+        enabled: false
+      in_page_menu:
+        weight: 68
+        enabled: false
+      info_box:
+        weight: 67
+        enabled: false
+      key_figure:
+        weight: 69
+        enabled: false
+      key_points:
+        weight: 70
+        enabled: false
+      linked_person:
+        weight: 71
+        enabled: false
+      logo_block:
+        weight: 72
+        enabled: false
+      media_embed:
+        weight: 73
+        enabled: false
+      media_list:
+        weight: 74
+        enabled: false
+      modal_image:
+        weight: 75
+        enabled: false
+      organisation_logo_list:
+        weight: 76
+        enabled: false
+      person_quote:
+        weight: 77
+        enabled: false
+      quote:
+        weight: 78
+        enabled: false
+      related_card:
+        weight: 79
+        enabled: false
+      related_content:
+        weight: 80
+        enabled: false
+      related_content_no_image:
+        weight: 81
+        enabled: false
+      related_link:
+        weight: 82
+        enabled: false
+      related_project:
+        weight: 83
+        enabled: false
+      related_publication_inline:
+        weight: 84
+        enabled: false
+      researcher_profiles:
+        weight: 85
+        enabled: false
+      section:
+        weight: 86
+        enabled: false
+      sticky_box:
+        weight: 87
+        enabled: false
+      stories_block:
+        weight: 88
+        enabled: false
+      stories_cta:
+        weight: 89
+        enabled: false
+      stories_curated_content:
+        weight: 90
+        enabled: false
+      stories_link_list:
+        weight: 91
+        enabled: false
+      stories_quote:
+        weight: 92
+        enabled: false
+      stories_table:
+        weight: 93
+        enabled: false
+      stories_text:
+        weight: 94
+        enabled: false
+      stories_views:
+        weight: 95
+        enabled: false
+      tab:
+        weight: 96
+        enabled: false
+      tab_box:
+        weight: 97
+        enabled: false
+      timeline:
+        weight: 98
+        enabled: false
+      toc_heading:
+        weight: 99
+        enabled: false
+      toc_list:
+        weight: 100
+        enabled: false
+      unstyled:
+        weight: 101
+        enabled: false
+      video_embed:
+        weight: 102
+        enabled: false
+field_type: entity_reference_revisions

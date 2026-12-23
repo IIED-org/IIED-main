@@ -1,0 +1,22 @@
+uuid: eeaf14bf-2821-4cf2-97b4-55429b869d71
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_tab_body
+    - paragraphs.paragraphs_type.collection_tab
+  module:
+    - text
+id: paragraph.collection_tab.field_tab_body
+field_name: field_tab_body
+entity_type: paragraph
+bundle: collection_tab
+label: Text
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

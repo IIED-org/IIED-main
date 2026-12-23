@@ -57,8 +57,6 @@ third_party_settings:
         - title
         - field_hide_date
         - field_standfirst
-        - field_tagline
-        - field_date_or_caption
         - field_main_image
         - field_image_caption
         - field_display_image
@@ -66,7 +64,7 @@ third_party_settings:
         - field_paragraphs
         - field_content
         - field_contact
-        - field_alternative_label
+        - group_card
       label: Content
       region: content
       parent_name: group_tabs
@@ -84,6 +82,7 @@ third_party_settings:
         - field_date_updated
         - field_review_date
         - field_article_type
+        - field_alternative_label
         - field_theme_s_
         - field_collections
         - field_tags
@@ -101,6 +100,23 @@ third_party_settings:
         formatter: closed
         description: ''
         required_fields: true
+    group_card:
+      children:
+        - field_tagline
+        - field_date_or_caption
+      label: Card
+      region: content
+      parent_name: group_content
+      weight: 40
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
 _core:
   default_config_hash: 6VUXB1jTUjK5zjkfMa2Kd2WW4sFUlgfBlfJSx01qLpU
 id: node.article.default
@@ -110,7 +126,7 @@ mode: default
 content:
   body:
     type: text_textarea_with_summary
-    weight: 38
+    weight: 36
     region: content
     settings:
       rows: 9
@@ -132,7 +148,7 @@ content:
     third_party_settings: {  }
   field_alternative_label:
     type: string_textfield
-    weight: 42
+    weight: 32
     region: content
     settings:
       size: 60
@@ -146,7 +162,7 @@ content:
     third_party_settings: {  }
   field_collections:
     type: entity_reference_autocomplete
-    weight: 33
+    weight: 34
     region: content
     settings:
       match_operator: CONTAINS
@@ -156,7 +172,7 @@ content:
     third_party_settings: {  }
   field_contact:
     type: text_textarea
-    weight: 41
+    weight: 39
     region: content
     settings:
       rows: 5
@@ -164,7 +180,7 @@ content:
     third_party_settings: {  }
   field_content:
     type: layout_paragraphs
-    weight: 40
+    weight: 38
     region: content
     settings:
       view_mode: default
@@ -176,7 +192,7 @@ content:
     third_party_settings: {  }
   field_date_or_caption:
     type: string_textfield
-    weight: 34
+    weight: 35
     region: content
     settings:
       size: 60
@@ -190,7 +206,7 @@ content:
     third_party_settings: {  }
   field_display_image:
     type: boolean_checkbox
-    weight: 37
+    weight: 35
     region: content
     settings:
       display_label: true
@@ -204,7 +220,7 @@ content:
     third_party_settings: {  }
   field_image_caption:
     type: text_textarea
-    weight: 36
+    weight: 34
     region: content
     settings:
       rows: 5
@@ -212,14 +228,14 @@ content:
     third_party_settings: {  }
   field_main_image:
     type: media_library_widget
-    weight: 35
+    weight: 33
     region: content
     settings:
       media_types: {  }
     third_party_settings: {  }
   field_paragraphs:
     type: paragraphs
-    weight: 39
+    weight: 37
     region: content
     settings:
       title: Paragraph
@@ -237,7 +253,7 @@ content:
     third_party_settings: {  }
   field_project:
     type: entity_reference_autocomplete
-    weight: 35
+    weight: 36
     region: content
     settings:
       match_operator: CONTAINS
@@ -261,7 +277,7 @@ content:
     third_party_settings: {  }
   field_tagline:
     type: string_textarea
-    weight: 33
+    weight: 34
     region: content
     settings:
       rows: 5
@@ -269,7 +285,7 @@ content:
     third_party_settings: {  }
   field_tags:
     type: entity_reference_autocomplete_tags
-    weight: 34
+    weight: 35
     region: content
     settings:
       match_operator: CONTAINS
@@ -279,7 +295,7 @@ content:
     third_party_settings: {  }
   field_theme_s_:
     type: entity_reference_autocomplete
-    weight: 32
+    weight: 33
     region: content
     settings:
       match_operator: CONTAINS
@@ -289,7 +305,7 @@ content:
     third_party_settings: {  }
   langcode:
     type: language_select
-    weight: 36
+    weight: 37
     region: content
     settings:
       include_locked: true

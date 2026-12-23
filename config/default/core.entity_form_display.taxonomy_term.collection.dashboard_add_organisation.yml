@@ -6,6 +6,7 @@ dependencies:
     - core.entity_form_mode.taxonomy_term.dashboard_add_organisation
     - field.field.taxonomy_term.collection.field_about
     - field.field.taxonomy_term.collection.field_badge
+    - field.field.taxonomy_term.collection.field_collection_tabs
     - field.field.taxonomy_term.collection.field_collection_type
     - field.field.taxonomy_term.collection.field_containers
     - field.field.taxonomy_term.collection.field_downloads
@@ -84,6 +85,7 @@ content:
 hidden:
   field_about: true
   field_badge: true
+  field_collection_tabs: true
   field_collection_type: true
   field_containers: true
   field_downloads: true

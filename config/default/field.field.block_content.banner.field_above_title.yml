@@ -1,0 +1,19 @@
+uuid: 92440a6f-dfec-4bd0-97dd-155214da64ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.banner
+    - field.storage.block_content.field_above_title
+id: block_content.banner.field_above_title
+field_name: field_above_title
+entity_type: block_content
+bundle: banner
+label: 'Line above title'
+description: 'Optional date, or a few words on what this is, such as long read. Shown small above title. Not translatable.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

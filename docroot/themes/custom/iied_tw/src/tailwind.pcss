@@ -568,6 +568,14 @@
       @apply overflow-x-auto;
     }
 
+  /* Collection tabs – space between tab bar and first section, */
+  .collection-panel-layout {
+    @apply pt-12;
+    &:has(> .content > :first-child:is([class*="bg-"], [class*="py-"], [class*="pt-"], [class*="my-"], [class*="mt-"])) {
+      @apply pt-0;
+    }
+  }
+
 } /*-- end layer components --*/
 
   /* over rides moved outside @layer move to here if not working */

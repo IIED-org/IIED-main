@@ -42,7 +42,7 @@
     "drupal/allowed_formats": "^3.0",
     "drupal/asset_injector": "^2.10",
     "drupal/autologout": "^2.0",
-    "drupal/better_exposed_filters": "^7.1@beta",
+    "drupal/better_exposed_filters": "^7.2",
     "drupal/better_passwords": "^2.2",
     "drupal/block_class": "^3.0",
     "drupal/charts": "^5.0",

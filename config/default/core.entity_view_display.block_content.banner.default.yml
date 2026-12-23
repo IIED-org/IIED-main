@@ -5,6 +5,7 @@ dependencies:
   config:
     - block_content.type.banner
     - field.field.block_content.banner.body
+    - field.field.block_content.banner.field_above_title
     - field.field.block_content.banner.field_image
     - field.field.block_content.banner.field_image_shape
     - field.field.block_content.banner.field_image_style
@@ -27,18 +28,27 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_above_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 7
+    region: content
   field_image:
     type: image
     label: hidden
     settings:
       image_link: ''
       image_style: ''
+      image_loading:
+        attribute: lazy
       svg_attributes:
         width: null
         height: null
       svg_render_as_image: true
-      image_loading:
-        attribute: lazy
     third_party_settings: {  }
     weight: 4
     region: content

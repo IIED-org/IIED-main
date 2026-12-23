@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.taxonomy_term.link_back
     - field.field.taxonomy_term.collection.field_about
     - field.field.taxonomy_term.collection.field_badge
+    - field.field.taxonomy_term.collection.field_collection_tabs
     - field.field.taxonomy_term.collection.field_collection_type
     - field.field.taxonomy_term.collection.field_containers
     - field.field.taxonomy_term.collection.field_downloads
@@ -97,6 +98,7 @@ content:
 hidden:
   description: true
   field_about: true
+  field_collection_tabs: true
   field_containers: true
   field_downloads: true
   field_logo: true
