@@ -7356,20 +7356,20 @@
         },
         {
             "name": "drupal/media_pdf_thumbnail",
-            "version": "7.0.2",
+            "version": "7.0.4",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/media_pdf_thumbnail.git",
-                "reference": "7.0.2"
+                "reference": "7.0.4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/media_pdf_thumbnail-7.0.2.zip",
-                "reference": "7.0.2",
-                "shasum": "5bbfef12e0db3661c498f32d1b2f59602931397d"
+                "url": "https://ftp.drupal.org/files/projects/media_pdf_thumbnail-7.0.4.zip",
+                "reference": "7.0.4",
+                "shasum": "0da5c767ba03b0366a8974c90a5aba608a8f8373"
             },
             "require": {
-                "drupal/core": "^10.4 || ^11.1",
+                "drupal/core": "^10.4 || ^11.1 || ^12",
                 "ext-imagick": "*",
                 "php": ">=8.2",
                 "spatie/pdf-to-image": "^3.0"
@@ -7377,8 +7377,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "7.0.2",
-                    "datestamp": "1790352458",
+                    "version": "7.0.4",
+                    "datestamp": "1797439679",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
